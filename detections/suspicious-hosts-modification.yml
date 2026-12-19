@@ -1,0 +1,17 @@
+title: Windows Hosts File Creation or Overwrite
+id: 4e3ce2a1-63b1-4ba7-93f6-023dcf414ab8
+status: experimental
+description: Detects creation or overwrite of the Windows hosts file, a possible indicator of local name resolution tampering.
+author: Koach
+date: 2026-12-18
+logsource:
+    product: windows
+    category: file_event
+detection:
+    selection:
+        TargetFilename|endswith: '\System32\drivers\etc\hosts'
+    condition: selection
+falsepositives:
+    - Authorized administration and configuration management
+    - Legitimate security software or installers
+level: medium

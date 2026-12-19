@@ -1,0 +1,5 @@
+source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" (EventCode=11 OR EventID=11)
+| eval target=coalesce(TargetFilename,file_path), process=coalesce(Image,process_path,process_name)
+| where match(lower(target), "[\\\\/]system32[\\\\/]drivers[\\\\/]etc[\\\\/]hosts$")
+| table _time host User process target ProcessGuid
+| sort 0 - _time
