@@ -1,0 +1,5 @@
+type,value,context,assessment
+sha256,4cecbd442877a820788c8b59ddaa9ab333a9fef6802ee57d9966dc7a86aa7e8d,installer,suspicious inconclusive
+domain,assets.msn.com,reported contacted domain,0/92 detections
+ip,162.159.36.2,reported DNS traffic,0/92 detections
+ip,109.94.209.70,hosts modification destination,contact not established
