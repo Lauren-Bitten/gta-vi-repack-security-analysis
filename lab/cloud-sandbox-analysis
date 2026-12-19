@@ -1,0 +1,62 @@
+# Phase 3 — Cloud-Based Dynamic Malware Analysis
+
+**Date:** December 18, 2026
+
+## Objective
+
+Conduct additional behavioral analysis of an untrusted game installer using cloud-based malware sandboxes without exposing a personal computer to potentially malicious software.
+
+## Tools Used
+
+- ANY.RUN
+- Hybrid Analysis
+- VirusTotal
+- PowerShell
+
+## ANY.RUN Results
+
+An attempt was made to analyze the installer using ANY.RUN. The Windows 10 environment returned a startup error, preventing additional behavioral data collection. Windows 11 analysis required a paid subscription.
+
+## Hybrid Analysis Results
+
+An existing sandbox report was identified for the investigated executable.
+
+- Threat score: 100/100
+- Classification: Malicious
+- Family: Risk.Generic
+- Antivirus detections: 1/28
+- Total indicators: 302
+- Malicious indicators: 7
+- Suspicious indicators: 19
+- Informational indicators: 276
+- Dropped files: 38
+
+## Significant Findings
+
+- Potential process injection.
+- Cross-process memory modification.
+- Windows hosts file modification.
+- Anti-debugging behavior.
+- Potential system information transmission through HTTP POST requests.
+- Multiple dropped files classified as malicious.
+- Malicious verdicts in both Windows 10 and Windows 11 sandbox environments.
+
+## Limitations
+
+The investigation relied on existing third-party sandbox reports. Individual behavioral detections were not independently reproduced. The exact network payload, process attribution, and specific malware family were not confirmed.
+
+## Final Disposition
+
+High-risk executable — block execution.
+
+Although all downloaded BIN files passed integrity verification, the additional behavioral findings increased the assessed risk. Installation on a personal computer is not recommended.
+
+## Lessons Learned
+
+- Low antivirus detection counts do not establish software safety.
+- File integrity does not establish publisher authenticity.
+- Behavioral analysis provides additional context beyond signature-based detection.
+- Security decisions should incorporate evidence from multiple sources.
+- Automated sandbox verdicts require analyst interpretation.
+
+The investigation was conducted for defensive cybersecurity research and educational purposes.
